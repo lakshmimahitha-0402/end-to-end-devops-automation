@@ -1,0 +1,45 @@
+controller:
+  type: deployment
+  replicas: 1
+
+alloy:
+  configMap:
+    create: true
+    content: |
+      logging {
+        level  = "info"
+        format = "logfmt"
+      }
+
+      local.file_match "flask_logs" {
+        path_targets = [{
+          "__path__" = "/var/log/containers/*_default_flask-app-*.log",
+          "app" = "devops-flask",
+          "namespace" = "default",
+          "container" = "flask-app",
+          "job" = "flask",
+        }]
+      }
+
+      loki.source.file "flask_logs" {
+        targets    = local.file_match.flask_logs.targets
+        forward_to = [loki.write.local.receiver]
+      }
+
+      loki.write "local" {
+        endpoint {
+          url = "http://loki.logging.svc.cluster.local:3100/loki/api/v1/push"
+        }
+      }
+
+  mounts:
+    varlog: true
+    dockercontainers: false
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 96Mi
+    limits:
+      cpu: 200m
+      memory: 192Mi
