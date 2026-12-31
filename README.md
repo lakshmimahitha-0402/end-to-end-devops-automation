@@ -204,3 +204,21 @@ Implemented centralized logging for the Flask Kubernetes application.
 - Discovers Flask container log files.
 - Collects logs from the Kubernetes node.
 - Forwards
+
+## Project Screenshots
+
+### Grafana Monitoring Dashboard
+
+![Grafana Dashboard - HTTP Metrics](screenshots/grafana-dashboard-1.png)
+
+![Grafana Dashboard - Availability and Status](screenshots/grafana-dashboard-2.png)
+
+![Grafana Dashboard - Resource Usage](screenshots/grafana-dashboard-3.png)
+
+### Centralized Logging with Loki and Alloy
+
+![Grafana Logs](screenshots/grafana-logs.png)
+
+### Kubernetes Resources
+
+![Kubernetes Pods](screenshots/kubernetes-resources.png)
