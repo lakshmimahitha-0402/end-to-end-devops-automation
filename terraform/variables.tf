@@ -45,3 +45,32 @@ variable "key_name" {
   type        = string
   default     = "devops-project-key"
 }
+variable "root_volume_size" {
+  description = "Root EBS volume size in GB"
+  type        = number
+  default     = 8
+}
+
+variable "root_volume_type" {
+  description = "Root EBS volume type"
+  type        = string
+  default     = "gp3"
+}
+
+variable "root_volume_iops" {
+  description = "Root EBS volume IOPS"
+  type        = number
+  default     = 3000
+}
+
+variable "root_volume_throughput" {
+  description = "Root EBS volume throughput in MB/s"
+  type        = number
+  default     = 125
+}
+
+variable "root_volume_encrypted" {
+  description = "Enable root EBS volume encryption"
+  type        = bool
+  default     = false
+}

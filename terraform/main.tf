@@ -35,11 +35,11 @@ resource "aws_instance" "devops_server" {
   }
 
   root_block_device {
-    volume_size           = 8
-    volume_type           = "gp3"
-    iops                  = 3000
-    throughput            = 125
-    encrypted             = false
+    volume_size           = var.root_volume_size
+    volume_type           = var.root_volume_type
+    iops                  = var.root_volume_iops
+    throughput            = var.root_volume_throughput
+    encrypted             = var.root_volume_encrypted
     delete_on_termination = true
   }
 
